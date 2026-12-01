@@ -2,6 +2,12 @@
 
 Ferramenta que lê os extratos do Itaú e do Chase e o relatório de recebimentos do CRM, e diz para cada crédito se encontrou o registro correspondente, com que segurança e por quê.
 
+## Vídeo da solução
+
+[![Vídeo de 87 segundos explicando a solução (clique para assistir)](docs/video-capa.jpg)](docs/ttw-pre-conciliacao.mp4)
+
+Em 87 segundos e sem áudio: os três formatos de arquivo, as regras de compatibilidade, como a solução decide, o tratamento de estornos, split e parcelamento, os motivos dos "Não" e o resultado de outubro.
+
 ## Em produção
 
 | | Link |
