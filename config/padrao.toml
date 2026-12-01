@@ -20,6 +20,18 @@ separador_decimal = ","
 separador_milhar = "."
 formato_data = "%d/%m/%Y"
 
+[api]
+# Tamanho máximo de cada arquivo enviado (a Vercel limita o corpo da requisição a 4,5 MB).
+tamanho_maximo_kb = 1024
+
+# Arquivos usados por GET /api/exemplo (caminhos relativos a este arquivo de configuração).
+[exemplo]
+crm = "../dados/crm_financeiros_zoho.csv"
+
+[exemplo.extratos]
+itau = "../dados/extrato_itau_out2026.csv"
+chase = "../dados/extrato_chase_oct2026.csv"
+
 [crm]
 delimitador = ","
 encoding = "utf-8-sig"

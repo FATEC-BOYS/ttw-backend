@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import csv
+import io
 import re
 from collections.abc import Iterator
+from typing import TextIO
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -59,21 +61,42 @@ def converter_data(texto: str, formato: str) -> date:
         raise ValueError(f"data inválida '{texto}' para o formato '{formato}'") from None
 
 
-def ler_linhas(
-    caminho: Path | str, delimitador: str, encoding: str, colunas_obrigatorias: list[str]
-) -> Iterator[tuple[int, dict[str, str]]]:
-    """Devolve (número da linha no arquivo, dicionário da linha), ignorando linhas vazias."""
-    caminho = Path(caminho)
+Fonte = Path | str | bytes
+"""Caminho de arquivo em disco ou conteúdo já carregado (upload da API)."""
+
+
+def _abrir(fonte: Fonte, encoding: str, nome: str) -> TextIO:
+    if isinstance(fonte, bytes):
+        try:
+            return io.StringIO(fonte.decode(encoding), newline="")
+        except UnicodeDecodeError as erro:
+            raise ErroLeitura(nome, None, f"encoding diferente de {encoding}: {erro}") from None
+    caminho = Path(fonte)
     if not caminho.is_file():
-        raise ErroLeitura(caminho, None, "arquivo não encontrado")
+        raise ErroLeitura(nome, None, "arquivo não encontrado")
+    return caminho.open(encoding=encoding, newline="")
+
+
+def ler_linhas(
+    fonte: Fonte,
+    delimitador: str,
+    encoding: str,
+    colunas_obrigatorias: list[str],
+    nome: str | None = None,
+) -> Iterator[tuple[int, dict[str, str]]]:
+    """Devolve (número da linha no arquivo, dicionário da linha), ignorando linhas vazias.
+
+    `nome` identifica a origem nas mensagens de erro; para caminhos, o padrão é o próprio caminho.
+    """
+    nome = nome or (str(fonte) if not isinstance(fonte, bytes) else "arquivo enviado")
     try:
-        with caminho.open(encoding=encoding, newline="") as arquivo:
+        with _abrir(fonte, encoding, nome) as arquivo:
             leitor = csv.DictReader(arquivo, delimiter=delimitador)
             cabecalho = [c.strip() for c in (leitor.fieldnames or [])]
             ausentes = [c for c in colunas_obrigatorias if c not in cabecalho]
             if ausentes:
                 raise ErroLeitura(
-                    caminho, 1,
+                    nome, 1,
                     f"colunas ausentes: {', '.join(ausentes)} (encontradas: {', '.join(cabecalho)})",
                 )
             leitor.fieldnames = cabecalho
@@ -82,4 +105,4 @@ def ler_linhas(
                     continue
                 yield leitor.line_num, {k: (v or "").strip() for k, v in linha.items() if k}
     except UnicodeDecodeError as erro:
-        raise ErroLeitura(caminho, None, f"encoding diferente de {encoding}: {erro}") from None
+        raise ErroLeitura(nome, None, f"encoding diferente de {encoding}: {erro}") from None

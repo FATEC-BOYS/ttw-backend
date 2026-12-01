@@ -1,19 +1,18 @@
 """Parser genérico de extrato bancário: o layout de cada banco vem da configuração."""
 from __future__ import annotations
 
-from pathlib import Path
-
 from conciliacao.config import LayoutConta
 from conciliacao.modelo import Lancamento
-from conciliacao.parsers.comum import ErroLeitura, converter_data, converter_valor, ler_linhas
+from conciliacao.parsers.comum import ErroLeitura, Fonte, converter_data, converter_valor, ler_linhas
 
 
-def ler_extrato(caminho: Path | str, layout: LayoutConta) -> list[Lancamento]:
+def ler_extrato(fonte: Fonte, layout: LayoutConta, nome: str | None = None) -> list[Lancamento]:
+    rotulo = nome or (str(fonte) if not isinstance(fonte, bytes) else f"extrato {layout.origem}")
     colunas = [layout.coluna_data, layout.coluna_descricao, layout.coluna_valor]
     colunas += [c for c in (layout.coluna_saldo, layout.coluna_tipo) if c]
 
     lancamentos: list[Lancamento] = []
-    for numero, linha in ler_linhas(caminho, layout.delimitador, layout.encoding, colunas):
+    for numero, linha in ler_linhas(fonte, layout.delimitador, layout.encoding, colunas, rotulo):
         try:
             lancamentos.append(
                 Lancamento(
@@ -32,5 +31,5 @@ def ler_extrato(caminho: Path | str, layout: LayoutConta) -> list[Lancamento]:
                 )
             )
         except ValueError as erro:
-            raise ErroLeitura(caminho, numero, str(erro)) from None
+            raise ErroLeitura(rotulo, numero, str(erro)) from None
     return lancamentos

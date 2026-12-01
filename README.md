@@ -4,7 +4,7 @@ Ferramenta que lê os extratos do Itaú e do Chase e o relatório de recebimento
 
 ## Como rodar
 
-Requer Python 3.11+. O motor não tem dependências externas.
+Requer Python 3.12+. O motor e a CLI não têm dependências externas.
 
 ```bash
 make conciliar
@@ -18,11 +18,46 @@ python3 -m conciliacao --config config/padrao.toml --crm dados/crm_financeiros_z
   --saida saida
 ```
 
-Testes:
+Testes (incluem a API):
 
 ```bash
-pip install pytest && make testes
+pip install -e ".[dev]" && make testes
 ```
+
+## API
+
+Uma camada HTTP fina (FastAPI, pacote `servidor/`) expõe o mesmo motor para o front. Ela não guarda estado: recebe os arquivos, concilia e devolve o resultado.
+
+```bash
+pip install -e ".[dev]" && make api   # documentação interativa em http://localhost:8000/docs
+```
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | `/api/saude` | Verificação de disponibilidade |
+| GET | `/api/contas` | Campos de upload aceitos (CRM e uma chave por conta configurada) |
+| POST | `/api/conciliar` | `multipart/form-data` com `crm`, `itau` e/ou `chase`; devolve o JSON do resultado |
+| POST | `/api/conciliar/zip` | Mesmo envio; devolve um `.zip` com os CSVs de entrega e o JSON |
+| GET | `/api/exemplo` | Resultado sobre os três arquivos do desafio |
+| GET | `/api/exemplo/zip` | Mesmo resultado, em `.zip` |
+
+Erros de arquivo (coluna ausente, data ou valor inválido, encoding) voltam como `422`, com o nome do arquivo e a linha.
+
+Exemplo:
+
+```bash
+curl -F crm=@dados/crm_financeiros_zoho.csv -F itau=@dados/extrato_itau_out2026.csv \
+     -F chase=@dados/extrato_chase_oct2026.csv http://localhost:8000/api/conciliar
+```
+
+### Deploy na Vercel
+
+O `pyproject.toml` já aponta a aplicação (`[tool.vercel] entrypoint = "servidor.app:app"`) e a versão do Python fica em `.python-version`. Para publicar, basta importar o repositório na Vercel, sem nenhuma configuração extra. Variáveis de ambiente opcionais:
+
+| Variável | Uso |
+|---|---|
+| `CORS_ORIGENS` | Domínio(s) do front, separados por vírgula (ex.: `https://ttw-frontend.vercel.app`) |
+| `CONCILIACAO_CONFIG` | Outro arquivo de configuração, se necessário |
 
 ## Saídas (pasta `saida/`)
 

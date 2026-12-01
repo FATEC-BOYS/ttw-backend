@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: conciliar testes
+.PHONY: conciliar testes api
 
 conciliar:
 	$(PYTHON) -m conciliacao \
@@ -12,3 +12,6 @@ conciliar:
 
 testes:
 	$(PYTHON) -m pytest -q
+
+api:
+	$(PYTHON) -m uvicorn servidor.app:app --reload --port 8000

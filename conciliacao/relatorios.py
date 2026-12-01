@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import csv
+import io
 import json
+import zipfile
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
@@ -138,27 +140,41 @@ def para_json(resultado: ResultadoConciliacao) -> dict:
     }
 
 
-def _gravar_csv(caminho: Path, colunas: list[str], linhas: list[dict[str, str]], saida: FormatoSaida) -> None:
-    with caminho.open("w", encoding=saida.encoding, newline="") as arquivo:
-        escritor = csv.DictWriter(arquivo, fieldnames=colunas, delimiter=saida.delimitador)
-        escritor.writeheader()
-        escritor.writerows(linhas)
+def _csv(colunas: list[str], linhas: list[dict[str, str]], saida: FormatoSaida) -> bytes:
+    buffer = io.StringIO(newline="")
+    escritor = csv.DictWriter(buffer, fieldnames=colunas, delimiter=saida.delimitador, lineterminator="\r\n")
+    escritor.writeheader()
+    escritor.writerows(linhas)
+    return buffer.getvalue().encode(saida.encoding)
+
+
+def gerar_arquivos(resultado: ResultadoConciliacao, saida: FormatoSaida) -> dict[str, bytes]:
+    """Conteúdo de cada arquivo de entrega, sem tocar no disco (usado pela CLI e pela API)."""
+    fmt = Formatador(saida)
+    return {
+        ARQUIVO_CONCILIACAO: _csv(COLUNAS_CONCILIACAO, linhas_conciliacao(resultado, fmt), saida),
+        ARQUIVO_CRM_PENDENTES: _csv(COLUNAS_CRM, linhas_crm(resultado, fmt), saida),
+        ARQUIVO_ALERTAS: _csv(COLUNAS_ALERTAS, linhas_alertas(resultado), saida),
+        ARQUIVO_JSON: json.dumps(para_json(resultado), ensure_ascii=False, indent=2).encode("utf-8"),
+    }
+
+
+def gerar_zip(resultado: ResultadoConciliacao, saida: FormatoSaida) -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as pacote:
+        for nome, conteudo in gerar_arquivos(resultado, saida).items():
+            # Data fixa: o mesmo resultado gera exatamente o mesmo zip.
+            info = zipfile.ZipInfo(nome, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            pacote.writestr(info, conteudo)
+    return buffer.getvalue()
 
 
 def gravar(resultado: ResultadoConciliacao, pasta: Path | str, saida: FormatoSaida) -> list[Path]:
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
-    fmt = Formatador(saida)
-    arquivos = [
-        (ARQUIVO_CONCILIACAO, COLUNAS_CONCILIACAO, linhas_conciliacao(resultado, fmt)),
-        (ARQUIVO_CRM_PENDENTES, COLUNAS_CRM, linhas_crm(resultado, fmt)),
-        (ARQUIVO_ALERTAS, COLUNAS_ALERTAS, linhas_alertas(resultado)),
-    ]
     gerados = []
-    for nome, colunas, linhas in arquivos:
-        _gravar_csv(pasta / nome, colunas, linhas, saida)
+    for nome, conteudo in gerar_arquivos(resultado, saida).items():
+        (pasta / nome).write_bytes(conteudo)
         gerados.append(pasta / nome)
-    caminho_json = pasta / ARQUIVO_JSON
-    caminho_json.write_text(json.dumps(para_json(resultado), ensure_ascii=False, indent=2), encoding="utf-8")
-    gerados.append(caminho_json)
     return gerados

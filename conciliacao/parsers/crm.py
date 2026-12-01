@@ -1,14 +1,13 @@
 """Parser do relatório de recebimentos do CRM."""
 from __future__ import annotations
 
-from pathlib import Path
-
 from conciliacao.config import LayoutCRM
 from conciliacao.modelo import RegistroCRM
-from conciliacao.parsers.comum import ErroLeitura, converter_data, converter_valor, ler_linhas
+from conciliacao.parsers.comum import ErroLeitura, Fonte, converter_data, converter_valor, ler_linhas
 
 
-def ler_crm(caminho: Path | str, layout: LayoutCRM) -> list[RegistroCRM]:
+def ler_crm(fonte: Fonte, layout: LayoutCRM, nome: str | None = None) -> list[RegistroCRM]:
+    rotulo = nome or (str(fonte) if not isinstance(fonte, bytes) else "relatório do CRM")
     colunas = [
         layout.coluna_id, layout.coluna_nome, layout.coluna_oportunidade, layout.coluna_pagador,
         layout.coluna_data, layout.coluna_valor, layout.coluna_moeda,
@@ -16,7 +15,7 @@ def ler_crm(caminho: Path | str, layout: LayoutCRM) -> list[RegistroCRM]:
     ]
     registros: list[RegistroCRM] = []
     vistos: dict[str, int] = {}
-    for numero, linha in ler_linhas(caminho, layout.delimitador, layout.encoding, colunas):
+    for numero, linha in ler_linhas(fonte, layout.delimitador, layout.encoding, colunas, rotulo):
         try:
             id_registro = linha[layout.coluna_id]
             if not id_registro:
@@ -45,5 +44,5 @@ def ler_crm(caminho: Path | str, layout: LayoutCRM) -> list[RegistroCRM]:
                 )
             )
         except ValueError as erro:
-            raise ErroLeitura(caminho, numero, str(erro)) from None
+            raise ErroLeitura(rotulo, numero, str(erro)) from None
     return registros

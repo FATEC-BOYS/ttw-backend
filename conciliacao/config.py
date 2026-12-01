@@ -80,11 +80,26 @@ class FormatoSaida:
 
 
 @dataclass(frozen=True)
+class ConfiguracaoApi:
+    tamanho_maximo_bytes: int
+
+
+@dataclass(frozen=True)
+class Exemplo:
+    """Arquivos de demonstração, já resolvidos em caminhos absolutos."""
+
+    crm: Path
+    extratos: dict[str, Path]
+
+
+@dataclass(frozen=True)
 class Configuracao:
     regras: Regras
     saida: FormatoSaida
     crm: LayoutCRM
     contas: dict[str, LayoutConta]
+    api: ConfiguracaoApi | None = None
+    exemplo: Exemplo | None = None
 
     def conta(self, chave: str) -> LayoutConta:
         try:
@@ -181,7 +196,30 @@ def _saida(secao: dict[str, Any]) -> FormatoSaida:
     )
 
 
-def de_dicionario(dados: dict[str, Any]) -> Configuracao:
+def _api(secao: dict[str, Any] | None) -> ConfiguracaoApi | None:
+    if secao is None:
+        return None
+    tamanho = _exigir(secao, "tamanho_maximo_kb", "api")
+    if not isinstance(tamanho, int) or tamanho <= 0:
+        raise ErroConfiguracao("tamanho_maximo_kb em [api] deve ser um inteiro positivo.")
+    return ConfiguracaoApi(tamanho_maximo_bytes=tamanho * 1024)
+
+
+def _exemplo(secao: dict[str, Any] | None, base: Path, contas: dict[str, Any]) -> Exemplo | None:
+    if secao is None:
+        return None
+    extratos = _exigir(secao, "extratos", "exemplo")
+    desconhecidas = sorted(set(extratos) - set(contas))
+    if desconhecidas:
+        raise ErroConfiguracao(f"[exemplo.extratos] cita contas não configuradas: {', '.join(desconhecidas)}.")
+    return Exemplo(
+        crm=(base / _exigir(secao, "crm", "exemplo")).resolve(),
+        extratos={chave: (base / caminho).resolve() for chave, caminho in extratos.items()},
+    )
+
+
+def de_dicionario(dados: dict[str, Any], base: Path | None = None) -> Configuracao:
+    """`base` é a pasta do arquivo de configuração, usada para resolver caminhos relativos."""
     contas = dados.get("contas") or {}
     if not contas:
         raise ErroConfiguracao("Nenhuma conta bancária configurada em [contas].")
@@ -190,6 +228,8 @@ def de_dicionario(dados: dict[str, Any]) -> Configuracao:
         saida=_saida(_exigir(dados, "saida", "raiz")),
         crm=_crm(_exigir(dados, "crm", "raiz")),
         contas={chave: _conta(chave, secao) for chave, secao in contas.items()},
+        api=_api(dados.get("api")),
+        exemplo=_exemplo(dados.get("exemplo"), base or Path.cwd(), contas),
     )
 
 
@@ -198,4 +238,4 @@ def carregar(caminho: str | Path) -> Configuracao:
     if not caminho.is_file():
         raise ErroConfiguracao(f"Arquivo de configuração não encontrado: {caminho}")
     with caminho.open("rb") as arquivo:
-        return de_dicionario(tomllib.load(arquivo))
+        return de_dicionario(tomllib.load(arquivo), caminho.resolve().parent)

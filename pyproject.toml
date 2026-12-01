@@ -7,17 +7,25 @@ name = "ttw-conciliacao"
 version = "0.1.0"
 description = "Pré-conciliação de recebimentos: extratos bancários x CRM"
 readme = "README.md"
-requires-python = ">=3.11"
-dependencies = []
+requires-python = ">=3.12"
+# O motor (pacote `conciliacao`) e a CLI usam só a biblioteca padrão.
+# As dependências abaixo são da API HTTP (pacote `servidor`), usada no deploy.
+dependencies = [
+    "fastapi>=0.115",
+    "python-multipart>=0.0.9",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "httpx>=0.27", "uvicorn>=0.30"]
 
 [project.scripts]
 conciliar = "conciliacao.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["conciliacao*"]
+include = ["conciliacao*", "servidor*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.vercel]
+entrypoint = "servidor.app:app"
