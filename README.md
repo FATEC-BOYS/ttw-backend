@@ -2,6 +2,20 @@
 
 Ferramenta que lê os extratos do Itaú e do Chase e o relatório de recebimentos do CRM, e diz para cada crédito se encontrou o registro correspondente, com que segurança e por quê.
 
+## Em produção
+
+| | Link |
+|---|---|
+| Tela (front) | https://ttw-frontend-eight.vercel.app |
+| API | https://ttw-backend-sigma.vercel.app |
+| Documentação interativa da API | https://ttw-backend-sigma.vercel.app/docs |
+| Resultado sobre os arquivos do desafio | https://ttw-backend-sigma.vercel.app/api/exemplo |
+| Planilhas de entrega (.zip) | https://ttw-backend-sigma.vercel.app/api/exemplo/zip |
+
+Código da tela: [ttw-frontend](https://github.com/FATEC-BOYS/ttw-frontend). Os dados do desafio são fictícios.
+
+A entrega oficial continua sendo a execução local abaixo; os links são uma forma rápida de ver o resultado.
+
 ## Como rodar
 
 Requer Python 3.12+. O motor e a CLI não têm dependências externas.
