@@ -1,0 +1,68 @@
+# Configuração da pré-conciliação.
+# Tudo o que depende do negócio ou do layout dos arquivos fica aqui, não no código.
+
+[regras]
+# Diferença máxima aceita entre crédito e registro do CRM, em % do valor do CRM (regra 2).
+tolerancia_percentual = "1"
+# Registros do CRM cujo "Nome do Financeiro" contém alguma destas palavras são descartados (regra 7).
+palavras_descarte_crm = ["REPASSE"]
+# Lançamentos do extrato cuja descrição começa com alguma destas palavras são estornos (regra 1).
+prefixos_estorno = ["ESTORNO"]
+# Prefixos que antecedem o número da oportunidade nas descrições (ex.: OP10245, OP-10288, REF 10252).
+prefixos_oportunidade = ["OP", "REF"]
+# Palavras ignoradas na comparação de nomes.
+palavras_ignoradas_nome = ["DA", "DE", "DO", "DAS", "DOS", "E"]
+
+[saida]
+delimitador = ";"
+encoding = "utf-8-sig"        # BOM para o Excel em português abrir com acentos corretos
+separador_decimal = ","
+separador_milhar = "."
+formato_data = "%d/%m/%Y"
+
+[crm]
+delimitador = ","
+encoding = "utf-8-sig"
+formato_data = "%d/%m/%Y"
+separador_decimal = "."
+separador_milhar = ""
+coluna_id = "ID do Registro"
+coluna_nome = "Nome do Financeiro"
+coluna_oportunidade = "Número da Oportunidade"
+coluna_pagador = "Pagador"
+coluna_data = "Data de Recebimento"
+coluna_valor = "Valor Recebido"
+coluna_moeda = "Moeda"
+coluna_tipo_pagamento = "Tipo de Pagamento"
+coluna_banco = "Banco"
+
+[contas.itau]
+origem = "Itaú"
+banco_no_crm = "Itaú"
+moeda = "BRL"
+delimitador = ";"
+encoding = "utf-8-sig"
+formato_data = "%d/%m/%Y"
+separador_decimal = ","
+separador_milhar = "."
+coluna_data = "Data"
+coluna_descricao = "Lançamento"
+coluna_valor = "Valor (R$)"
+coluna_saldo = "Saldo (R$)"
+
+[contas.chase]
+origem = "Chase"
+banco_no_crm = "Chase"
+moeda = "USD"
+delimitador = ","
+encoding = "utf-8-sig"
+formato_data = "%m/%d/%Y"
+separador_decimal = "."
+separador_milhar = ","
+coluna_data = "Posting Date"
+coluna_descricao = "Description"
+coluna_valor = "Amount"
+coluna_saldo = "Balance"
+coluna_tipo = "Type"
+tipo_credito = "CREDIT"
+tipo_debito = "DEBIT"

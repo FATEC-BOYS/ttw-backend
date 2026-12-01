@@ -1,0 +1,14 @@
+﻿severidade;tipo;referencias;mensagem
+alta;CREDITO_NAO_IDENTIFICADO;Chase linha 5;Crédito de 8.750,00 USD em 28/10/2026 ('WIRE INCOMING ORG: KIM NAKAMURA') sem registro no CRM.
+alta;DUPLICIDADE_CRM;F017, F018;Registros F017, F018 idênticos (nome, pagador, oportunidade, data, valor e moeda). Provável lançamento duplicado ou parcela ainda não recebida.
+alta;MOEDA_DIVERGENTE;Itaú linha 18, F014;F014 está em EUR, mas o crédito correspondente entrou em BRL na conta Itaú. Provável erro de moeda no CRM.
+alta;MOEDA_INCOMPATIVEL_COM_CONTA;F014;F014 indica banco Itaú (conta em BRL), mas moeda EUR.
+alta;REPASSE_COM_CREDITO;Itaú linha 10, F008;Crédito de 7.200,00 em 18/10/2026 corresponde ao registro F008 ('REPASSE fornecedor - Beatriz Rocha'), marcado como REPASSE (nome do pagador Beatriz Rocha confere). Confirmar se é recebimento de cliente lançado com o nome errado.
+média;EMPATE;Chase linha 4, F017, F018;Crédito de 5.000,00 em 20/10/2026 empata entre F017 e F018. Confirmar qual registro corresponde.
+média;EMPATE;Itaú linha 11, F009, F010;Crédito de 3.500,00 em 20/10/2026 empata entre F009 e F010. Confirmar qual registro corresponde.
+média;ESTORNO;Itaú linha 12, Itaú linha 14;Crédito de 9.100,00 em 21/10/2026 foi estornado em 23/10/2026 e não conta como recebimento.
+média;REGISTRO_EM_OUTRO_MES;Itaú linha 7, F004;Crédito em 12/10/2026 corresponde a F004, registrado em 28/09/2026. Conferir a data no CRM.
+média;REGISTRO_FORA_DO_PERIODO;F004;F004 tem data 28/09/2026, fora do período dos extratos.
+média;VALOR_DIVERGENTE;Itaú linha 16, F012;Crédito de 2.150,00 e registro F012 de 2.250,00 (4,44% de diferença). Conferir desconto, pagamento parcial ou erro de digitação.
+info;DIFERENCA_TOLERADA;Chase linha 3, F016;F016: recebido 11.965,00 contra 12.000,00 no CRM (provável tarifa bancária).
+info;DIFERENCA_TOLERADA;Itaú linha 6, F003;F003: recebido 29.750,00 contra 30.000,00 no CRM (provável tarifa bancária).

@@ -1,0 +1,8 @@
+﻿id_crm;nome_financeiro;oportunidade;pagador;data;valor;moeda;banco;situacao;observacao
+F004;Recebimento - Carla Mendes Souza;OP-10233;Carla Mendes Souza;28/09/2026;15.000,00;BRL;Itaú;sem recebimento;"crédito Itaú linha 7 de 12/10/2026 tem mesmo valor e pagador, em outro mês; data fora do período dos extratos"
+F008;REPASSE fornecedor - Beatriz Rocha;OP-10275;Beatriz Rocha;18/10/2026;7.200,00;BRL;Itaú;descartado (REPASSE);"não é recebimento de cliente (regra 7); crédito Itaú linha 10 de 7.200,00 corresponde a este REPASSE"
+F010;Recebimento - Ana Torres;OP-10281;Ana Torres;20/10/2026;3.500,00;BRL;Itaú;sem recebimento;empatou com F009 no crédito Itaú linha 11 e não foi escolhido
+F012;Recebimento - Helena Duarte;OP-10290;Helena Duarte;25/10/2026;2.250,00;BRL;Itaú;sem recebimento;crédito Itaú linha 16 do mesmo pagador com valor 2.150,00 (4,44% de diferença)
+F014;Recebimento - Marcos Vieira;OP-10295;Marcos Vieira;30/10/2026;4.400,00;EUR;Itaú;sem recebimento;crédito Itaú linha 18 tem mesmo valor e pagador, em BRL
+F018;Recebimento - Andes Travel;OP-10310;Andes Travel LLC;20/10/2026;5.000,00;USD;Chase;sem recebimento;"empatou com F017 no crédito Chase linha 4 e não foi escolhido; idêntico a F017 (possível duplicidade)"
+F019;Recebimento - Emily Davis;OP-10315;Emily Davis;25/10/2026;3.200,00;USD;Chase;sem recebimento;nenhum crédito correspondente nos extratos

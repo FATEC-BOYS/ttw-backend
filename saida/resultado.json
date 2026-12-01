@@ -1,0 +1,489 @@
+{
+  "resumo": {
+    "creditos": 18,
+    "por_classificacao": {
+      "Sim": 7,
+      "Parcial": 5,
+      "Não": 6
+    },
+    "valores_por_moeda": {
+      "BRL": {
+        "Sim": "61470.00",
+        "Parcial": "29500.00",
+        "Não": "37850.00"
+      },
+      "USD": {
+        "Sim": "36965.00",
+        "Parcial": "5000.00",
+        "Não": "8750.00"
+      }
+    },
+    "crm_sem_recebimento": 6,
+    "alertas": 13
+  },
+  "creditos": [
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 3,
+      "data": "2026-10-05",
+      "descricao": "PIX RECEBIDO JOAO PEDRO SILVA",
+      "valor": "12500.00",
+      "moeda": "BRL",
+      "classificacao": "Sim",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F001"
+      ],
+      "motivo": "nome do pagador João Pedro Silva confere; valor exato"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 5,
+      "data": "2026-10-07",
+      "descricao": "TED 341 MARIANA C FERREIRA OP10245",
+      "valor": "8320.00",
+      "moeda": "BRL",
+      "classificacao": "Sim",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F002"
+      ],
+      "motivo": "oportunidade 10245 citada no extrato; valor exato"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 6,
+      "data": "2026-10-09",
+      "descricao": "TED AGENCIA VIAJAR BEM LTDA REF 10252",
+      "valor": "29750.00",
+      "moeda": "BRL",
+      "classificacao": "Sim",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F003"
+      ],
+      "motivo": "oportunidade 10252 citada no extrato; diferença de -250,00 (0,83%), dentro da tolerância de 1%"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 7,
+      "data": "2026-10-12",
+      "descricao": "PIX RECEBIDO CARLA M SOUZA",
+      "valor": "15000.00",
+      "moeda": "BRL",
+      "classificacao": "Não",
+      "tipo_associacao": "nenhuma",
+      "ids_crm": [],
+      "motivo": "mesmo valor no CRM (F004: nome do pagador Carla Mendes Souza confere por abreviação), mas em outro mês (09/2026)"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 8,
+      "data": "2026-10-14",
+      "descricao": "TED LUCAS OLIVEIRA",
+      "valor": "6000.00",
+      "moeda": "BRL",
+      "classificacao": "Parcial",
+      "tipo_associacao": "split",
+      "ids_crm": [
+        "F005",
+        "F006"
+      ],
+      "motivo": "split: soma de F005 (3.000,00) + F006 (3.000,00) = 6.000,00, mesmo cliente (Lucas Oliveira); nome do pagador Lucas Oliveira confere; valor exato"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 9,
+      "data": "2026-10-15",
+      "descricao": "PIX RECEBIDO FERNANDA LIMA",
+      "valor": "10000.00",
+      "moeda": "BRL",
+      "classificacao": "Parcial",
+      "tipo_associacao": "parcelamento",
+      "ids_crm": [
+        "F007"
+      ],
+      "motivo": "parcelamento 1/2: com o crédito de 22/10/2026 (10.000,00) soma 20.000,00, que corresponde a F007 (20.000,00); nome do pagador Fernanda Lima confere"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 10,
+      "data": "2026-10-18",
+      "descricao": "PIX RECEBIDO BEATRIZ ROCHA",
+      "valor": "7200.00",
+      "moeda": "BRL",
+      "classificacao": "Não",
+      "tipo_associacao": "nenhuma",
+      "ids_crm": [],
+      "motivo": "o registro com mesmo valor e mês é F008, um REPASSE descartado pela regra 7"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 11,
+      "data": "2026-10-20",
+      "descricao": "DEP DINHEIRO AG 0912",
+      "valor": "3500.00",
+      "moeda": "BRL",
+      "classificacao": "Parcial",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F009"
+      ],
+      "motivo": "extrato sem oportunidade nem nome do pagador; valor exato; empate com F010 (mesma evidência, valor e data); F009 escolhido pelo menor ID; evidência fraca"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 12,
+      "data": "2026-10-21",
+      "descricao": "TED GUSTAVO R PEREIRA OP-10288",
+      "valor": "9100.00",
+      "moeda": "BRL",
+      "classificacao": "Não",
+      "tipo_associacao": "estornado",
+      "ids_crm": [],
+      "motivo": "crédito estornado em 23/10/2026 (Itaú linha 14); não é recebimento efetivo"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 13,
+      "data": "2026-10-22",
+      "descricao": "PIX RECEBIDO FERNANDA LIMA",
+      "valor": "10000.00",
+      "moeda": "BRL",
+      "classificacao": "Parcial",
+      "tipo_associacao": "parcelamento",
+      "ids_crm": [
+        "F007"
+      ],
+      "motivo": "parcelamento 2/2: com o crédito de 15/10/2026 (10.000,00) soma 20.000,00, que corresponde a F007 (20.000,00); nome do pagador Fernanda Lima confere"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 15,
+      "data": "2026-10-23",
+      "descricao": "TED GUSTAVO R PEREIRA OP-10288",
+      "valor": "9100.00",
+      "moeda": "BRL",
+      "classificacao": "Sim",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F011"
+      ],
+      "motivo": "oportunidade 10288 citada no extrato; valor exato"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 16,
+      "data": "2026-10-25",
+      "descricao": "PIX RECEBIDO HELENA DUARTE",
+      "valor": "2150.00",
+      "moeda": "BRL",
+      "classificacao": "Não",
+      "tipo_associacao": "nenhuma",
+      "ids_crm": [],
+      "motivo": "registro F012 (nome do pagador Helena Duarte confere) tem valor 2.250,00: diferença de 4,44%, acima da tolerância de 1%"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 17,
+      "data": "2026-10-28",
+      "descricao": "PIX RECEBIDO SILVA J P",
+      "valor": "1800.00",
+      "moeda": "BRL",
+      "classificacao": "Sim",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F013"
+      ],
+      "motivo": "nome do pagador João Pedro Silva confere por abreviação; valor exato"
+    },
+    {
+      "origem": "Itaú",
+      "conta": "itau",
+      "linha_origem": 18,
+      "data": "2026-10-30",
+      "descricao": "PIX RECEBIDO MARCOS VIEIRA",
+      "valor": "4400.00",
+      "moeda": "BRL",
+      "classificacao": "Não",
+      "tipo_associacao": "nenhuma",
+      "ids_crm": [],
+      "motivo": "mesmo valor no CRM (F014: nome do pagador Marcos Vieira confere), mas em moeda EUR (crédito em BRL; não há conversão de câmbio)"
+    },
+    {
+      "origem": "Chase",
+      "conta": "chase",
+      "linha_origem": 2,
+      "data": "2026-10-03",
+      "descricao": "WIRE INCOMING ORG: SMITH FAMILY TRUST REF OP10301",
+      "valor": "25000.00",
+      "moeda": "USD",
+      "classificacao": "Sim",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F015"
+      ],
+      "motivo": "oportunidade 10301 citada no extrato; valor exato"
+    },
+    {
+      "origem": "Chase",
+      "conta": "chase",
+      "linha_origem": 3,
+      "data": "2026-10-15",
+      "descricao": "WIRE INCOMING ORG: ROBERT JOHNSON",
+      "valor": "11965.00",
+      "moeda": "USD",
+      "classificacao": "Sim",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F016"
+      ],
+      "motivo": "nome do pagador Robert Johnson confere; diferença de -35,00 (0,29%), dentro da tolerância de 1%"
+    },
+    {
+      "origem": "Chase",
+      "conta": "chase",
+      "linha_origem": 4,
+      "data": "2026-10-20",
+      "descricao": "FEDWIRE CREDIT VIA BANK OF AMERICA ORG: ANDES TRAVEL LLC",
+      "valor": "5000.00",
+      "moeda": "USD",
+      "classificacao": "Parcial",
+      "tipo_associacao": "única",
+      "ids_crm": [
+        "F017"
+      ],
+      "motivo": "nome do pagador Andes Travel LLC confere; valor exato; empate com F018 (mesma evidência, valor e data); F017 escolhido pelo menor ID"
+    },
+    {
+      "origem": "Chase",
+      "conta": "chase",
+      "linha_origem": 5,
+      "data": "2026-10-28",
+      "descricao": "WIRE INCOMING ORG: KIM NAKAMURA",
+      "valor": "8750.00",
+      "moeda": "USD",
+      "classificacao": "Não",
+      "tipo_associacao": "nenhuma",
+      "ids_crm": [],
+      "motivo": "nenhum registro no CRM com mesma moeda, mês e valor compatível"
+    }
+  ],
+  "crm_sem_recebimento": [
+    {
+      "id_crm": "F004",
+      "nome_financeiro": "Recebimento - Carla Mendes Souza",
+      "oportunidade": "OP-10233",
+      "pagador": "Carla Mendes Souza",
+      "data": "2026-09-28",
+      "valor": "15000.00",
+      "moeda": "BRL",
+      "banco": "Itaú",
+      "situacao": "sem recebimento",
+      "observacao": "crédito Itaú linha 7 de 12/10/2026 tem mesmo valor e pagador, em outro mês; data fora do período dos extratos"
+    },
+    {
+      "id_crm": "F008",
+      "nome_financeiro": "REPASSE fornecedor - Beatriz Rocha",
+      "oportunidade": "OP-10275",
+      "pagador": "Beatriz Rocha",
+      "data": "2026-10-18",
+      "valor": "7200.00",
+      "moeda": "BRL",
+      "banco": "Itaú",
+      "situacao": "descartado (REPASSE)",
+      "observacao": "não é recebimento de cliente (regra 7); crédito Itaú linha 10 de 7.200,00 corresponde a este REPASSE"
+    },
+    {
+      "id_crm": "F010",
+      "nome_financeiro": "Recebimento - Ana Torres",
+      "oportunidade": "OP-10281",
+      "pagador": "Ana Torres",
+      "data": "2026-10-20",
+      "valor": "3500.00",
+      "moeda": "BRL",
+      "banco": "Itaú",
+      "situacao": "sem recebimento",
+      "observacao": "empatou com F009 no crédito Itaú linha 11 e não foi escolhido"
+    },
+    {
+      "id_crm": "F012",
+      "nome_financeiro": "Recebimento - Helena Duarte",
+      "oportunidade": "OP-10290",
+      "pagador": "Helena Duarte",
+      "data": "2026-10-25",
+      "valor": "2250.00",
+      "moeda": "BRL",
+      "banco": "Itaú",
+      "situacao": "sem recebimento",
+      "observacao": "crédito Itaú linha 16 do mesmo pagador com valor 2.150,00 (4,44% de diferença)"
+    },
+    {
+      "id_crm": "F014",
+      "nome_financeiro": "Recebimento - Marcos Vieira",
+      "oportunidade": "OP-10295",
+      "pagador": "Marcos Vieira",
+      "data": "2026-10-30",
+      "valor": "4400.00",
+      "moeda": "EUR",
+      "banco": "Itaú",
+      "situacao": "sem recebimento",
+      "observacao": "crédito Itaú linha 18 tem mesmo valor e pagador, em BRL"
+    },
+    {
+      "id_crm": "F018",
+      "nome_financeiro": "Recebimento - Andes Travel",
+      "oportunidade": "OP-10310",
+      "pagador": "Andes Travel LLC",
+      "data": "2026-10-20",
+      "valor": "5000.00",
+      "moeda": "USD",
+      "banco": "Chase",
+      "situacao": "sem recebimento",
+      "observacao": "empatou com F017 no crédito Chase linha 4 e não foi escolhido; idêntico a F017 (possível duplicidade)"
+    },
+    {
+      "id_crm": "F019",
+      "nome_financeiro": "Recebimento - Emily Davis",
+      "oportunidade": "OP-10315",
+      "pagador": "Emily Davis",
+      "data": "2026-10-25",
+      "valor": "3200.00",
+      "moeda": "USD",
+      "banco": "Chase",
+      "situacao": "sem recebimento",
+      "observacao": "nenhum crédito correspondente nos extratos"
+    }
+  ],
+  "alertas": [
+    {
+      "severidade": "alta",
+      "tipo": "CREDITO_NAO_IDENTIFICADO",
+      "referencias": [
+        "Chase linha 5"
+      ],
+      "mensagem": "Crédito de 8.750,00 USD em 28/10/2026 ('WIRE INCOMING ORG: KIM NAKAMURA') sem registro no CRM."
+    },
+    {
+      "severidade": "alta",
+      "tipo": "DUPLICIDADE_CRM",
+      "referencias": [
+        "F017",
+        "F018"
+      ],
+      "mensagem": "Registros F017, F018 idênticos (nome, pagador, oportunidade, data, valor e moeda). Provável lançamento duplicado ou parcela ainda não recebida."
+    },
+    {
+      "severidade": "alta",
+      "tipo": "MOEDA_DIVERGENTE",
+      "referencias": [
+        "Itaú linha 18",
+        "F014"
+      ],
+      "mensagem": "F014 está em EUR, mas o crédito correspondente entrou em BRL na conta Itaú. Provável erro de moeda no CRM."
+    },
+    {
+      "severidade": "alta",
+      "tipo": "MOEDA_INCOMPATIVEL_COM_CONTA",
+      "referencias": [
+        "F014"
+      ],
+      "mensagem": "F014 indica banco Itaú (conta em BRL), mas moeda EUR."
+    },
+    {
+      "severidade": "alta",
+      "tipo": "REPASSE_COM_CREDITO",
+      "referencias": [
+        "Itaú linha 10",
+        "F008"
+      ],
+      "mensagem": "Crédito de 7.200,00 em 18/10/2026 corresponde ao registro F008 ('REPASSE fornecedor - Beatriz Rocha'), marcado como REPASSE (nome do pagador Beatriz Rocha confere). Confirmar se é recebimento de cliente lançado com o nome errado."
+    },
+    {
+      "severidade": "média",
+      "tipo": "EMPATE",
+      "referencias": [
+        "Chase linha 4",
+        "F017",
+        "F018"
+      ],
+      "mensagem": "Crédito de 5.000,00 em 20/10/2026 empata entre F017 e F018. Confirmar qual registro corresponde."
+    },
+    {
+      "severidade": "média",
+      "tipo": "EMPATE",
+      "referencias": [
+        "Itaú linha 11",
+        "F009",
+        "F010"
+      ],
+      "mensagem": "Crédito de 3.500,00 em 20/10/2026 empata entre F009 e F010. Confirmar qual registro corresponde."
+    },
+    {
+      "severidade": "média",
+      "tipo": "ESTORNO",
+      "referencias": [
+        "Itaú linha 12",
+        "Itaú linha 14"
+      ],
+      "mensagem": "Crédito de 9.100,00 em 21/10/2026 foi estornado em 23/10/2026 e não conta como recebimento."
+    },
+    {
+      "severidade": "média",
+      "tipo": "REGISTRO_EM_OUTRO_MES",
+      "referencias": [
+        "Itaú linha 7",
+        "F004"
+      ],
+      "mensagem": "Crédito em 12/10/2026 corresponde a F004, registrado em 28/09/2026. Conferir a data no CRM."
+    },
+    {
+      "severidade": "média",
+      "tipo": "REGISTRO_FORA_DO_PERIODO",
+      "referencias": [
+        "F004"
+      ],
+      "mensagem": "F004 tem data 28/09/2026, fora do período dos extratos."
+    },
+    {
+      "severidade": "média",
+      "tipo": "VALOR_DIVERGENTE",
+      "referencias": [
+        "Itaú linha 16",
+        "F012"
+      ],
+      "mensagem": "Crédito de 2.150,00 e registro F012 de 2.250,00 (4,44% de diferença). Conferir desconto, pagamento parcial ou erro de digitação."
+    },
+    {
+      "severidade": "info",
+      "tipo": "DIFERENCA_TOLERADA",
+      "referencias": [
+        "Chase linha 3",
+        "F016"
+      ],
+      "mensagem": "F016: recebido 11.965,00 contra 12.000,00 no CRM (provável tarifa bancária)."
+    },
+    {
+      "severidade": "info",
+      "tipo": "DIFERENCA_TOLERADA",
+      "referencias": [
+        "Itaú linha 6",
+        "F003"
+      ],
+      "mensagem": "F003: recebido 29.750,00 contra 30.000,00 no CRM (provável tarifa bancária)."
+    }
+  ]
+}

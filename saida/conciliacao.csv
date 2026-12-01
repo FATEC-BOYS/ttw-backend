@@ -1,0 +1,19 @@
+﻿origem;data;descricao;valor;moeda;classificacao;id_crm;motivo;tipo_associacao;linha_origem
+Itaú;05/10/2026;PIX RECEBIDO JOAO PEDRO SILVA;12.500,00;BRL;Sim;F001;"nome do pagador João Pedro Silva confere; valor exato";única;3
+Itaú;07/10/2026;TED 341 MARIANA C FERREIRA OP10245;8.320,00;BRL;Sim;F002;"oportunidade 10245 citada no extrato; valor exato";única;5
+Itaú;09/10/2026;TED AGENCIA VIAJAR BEM LTDA REF 10252;29.750,00;BRL;Sim;F003;"oportunidade 10252 citada no extrato; diferença de -250,00 (0,83%), dentro da tolerância de 1%";única;6
+Itaú;12/10/2026;PIX RECEBIDO CARLA M SOUZA;15.000,00;BRL;Não;;mesmo valor no CRM (F004: nome do pagador Carla Mendes Souza confere por abreviação), mas em outro mês (09/2026);nenhuma;7
+Itaú;14/10/2026;TED LUCAS OLIVEIRA;6.000,00;BRL;Parcial;F005+F006;"split: soma de F005 (3.000,00) + F006 (3.000,00) = 6.000,00, mesmo cliente (Lucas Oliveira); nome do pagador Lucas Oliveira confere; valor exato";split;8
+Itaú;15/10/2026;PIX RECEBIDO FERNANDA LIMA;10.000,00;BRL;Parcial;F007;"parcelamento 1/2: com o crédito de 22/10/2026 (10.000,00) soma 20.000,00, que corresponde a F007 (20.000,00); nome do pagador Fernanda Lima confere";parcelamento;9
+Itaú;18/10/2026;PIX RECEBIDO BEATRIZ ROCHA;7.200,00;BRL;Não;;o registro com mesmo valor e mês é F008, um REPASSE descartado pela regra 7;nenhuma;10
+Itaú;20/10/2026;DEP DINHEIRO AG 0912;3.500,00;BRL;Parcial;F009;"extrato sem oportunidade nem nome do pagador; valor exato; empate com F010 (mesma evidência, valor e data); F009 escolhido pelo menor ID; evidência fraca";única;11
+Itaú;21/10/2026;TED GUSTAVO R PEREIRA OP-10288;9.100,00;BRL;Não;;"crédito estornado em 23/10/2026 (Itaú linha 14); não é recebimento efetivo";estornado;12
+Itaú;22/10/2026;PIX RECEBIDO FERNANDA LIMA;10.000,00;BRL;Parcial;F007;"parcelamento 2/2: com o crédito de 15/10/2026 (10.000,00) soma 20.000,00, que corresponde a F007 (20.000,00); nome do pagador Fernanda Lima confere";parcelamento;13
+Itaú;23/10/2026;TED GUSTAVO R PEREIRA OP-10288;9.100,00;BRL;Sim;F011;"oportunidade 10288 citada no extrato; valor exato";única;15
+Itaú;25/10/2026;PIX RECEBIDO HELENA DUARTE;2.150,00;BRL;Não;;registro F012 (nome do pagador Helena Duarte confere) tem valor 2.250,00: diferença de 4,44%, acima da tolerância de 1%;nenhuma;16
+Itaú;28/10/2026;PIX RECEBIDO SILVA J P;1.800,00;BRL;Sim;F013;"nome do pagador João Pedro Silva confere por abreviação; valor exato";única;17
+Itaú;30/10/2026;PIX RECEBIDO MARCOS VIEIRA;4.400,00;BRL;Não;;"mesmo valor no CRM (F014: nome do pagador Marcos Vieira confere), mas em moeda EUR (crédito em BRL; não há conversão de câmbio)";nenhuma;18
+Chase;03/10/2026;WIRE INCOMING ORG: SMITH FAMILY TRUST REF OP10301;25.000,00;USD;Sim;F015;"oportunidade 10301 citada no extrato; valor exato";única;2
+Chase;15/10/2026;WIRE INCOMING ORG: ROBERT JOHNSON;11.965,00;USD;Sim;F016;"nome do pagador Robert Johnson confere; diferença de -35,00 (0,29%), dentro da tolerância de 1%";única;3
+Chase;20/10/2026;FEDWIRE CREDIT VIA BANK OF AMERICA ORG: ANDES TRAVEL LLC;5.000,00;USD;Parcial;F017;"nome do pagador Andes Travel LLC confere; valor exato; empate com F018 (mesma evidência, valor e data); F017 escolhido pelo menor ID";única;4
+Chase;28/10/2026;WIRE INCOMING ORG: KIM NAKAMURA;8.750,00;USD;Não;;nenhum registro no CRM com mesma moeda, mês e valor compatível;nenhuma;5
